@@ -1,9 +1,8 @@
 import { Outlet, NavLink } from 'react-router-dom';
-import { LayoutDashboard, Boxes, ArrowUpFromLine, ArrowDownToLine, Replace, Truck, ClipboardCheck, FileBarChart, FileText, LogOut, User, Users, Bookmark } from 'lucide-react';
+import { LayoutDashboard, Boxes, ArrowUpFromLine, ArrowDownToLine, Replace, Truck, ClipboardCheck, FileBarChart, FileText, LogOut, User, Users } from 'lucide-react';
 import { InventoryProvider } from '@/hooks/useInventoryData';
 import ThemeToggle from '@/components/ThemeToggle';
 import LanguageToggle from '@/components/LanguageToggle';
-import LowStockAlerts from '@/components/LowStockAlerts';
 import { useAuth } from '@/lib/AuthContext';
 import { useLang } from '@/lib/i18n';
 import { isAdmin, can, userField } from '@/lib/permissions';
@@ -27,20 +26,18 @@ export default function Layout() {
   ];
 
   return (
-    <InventoryProvider>
-    <div className="min-h-screen flex bg-background" dir={dir}>
-      <aside className="w-64 shrink-0 bg-gradient-to-b from-slate-900 to-slate-950 text-slate-300 flex flex-col sticky top-0 h-screen border-e border-slate-800">
-        <div className="h-16 flex items-center justify-between px-5 border-b border-slate-800/60">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/30">
+    <div className="min-h-screen flex " dir={dir}>
+      <aside className="w-64 shrink-0  from-slate-900 to-slate-950 text-slate-300 flex flex-col sticky top-0 h-screen border-e border-slate-800 bg-black">
+        <div className="h-16 flex items-center px-5 border-b border-slate-800/60 bg-white">
+          <div className="flex items-center gap-3 bg-white">
+           {/* <a href="./"> <div className="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-lg shadow-indigo-600/30">
               <Boxes className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="font-bold text-white leading-tight">{t('نظام المخازن')}</div>
-              <div className="text-[11px] text-slate-400">{t('إدارة المخزون')}</div>
+            </div></a> */}
+            <div className="bg-white">
+            <a href="./"> <div className="font-bold text-white leading-tight bg-white "><img src="./kareem.webp" className="p-1"/></div></a>
+              {/* <div className="text-[11px] text-slate-400">{t('إدارة المخزون')}</div> */}
             </div>
           </div>
-          <LowStockAlerts />
         </div>
         <nav className="flex-1 p-3 space-y-1 overflow-y-auto">
           <div className="px-3 pt-2 pb-1 text-[11px] font-semibold text-slate-500 tracking-wider">{t('القائمة الرئيسية')}</div>
@@ -63,7 +60,7 @@ export default function Layout() {
         </nav>
         <div className="p-3 border-t border-slate-800/60 space-y-1">
           <div className="px-3 py-2 mb-1 rounded-lg bg-slate-800/40 text-xs">
-            <div className="font-medium text-slate-200 truncate">{user?.full_name || user?.email || '—'}</div>
+            <div className="font-medium text-slate-200 truncate">{ user?.email || '—'}</div>
             <div className="text-slate-400">{isAdmin(user) ? t('أدمن') : (userField(user, 'warehouse') === 'ALL' ? t('كل المخازن') : (userField(user, 'warehouse') ? `${t('مخزن')} ${userField(user, 'warehouse')}` : t('مستخدم')))}</div>
           </div>
           <ThemeToggle />
@@ -78,9 +75,10 @@ export default function Layout() {
         </div>
       </aside>
       <main className="flex-1 min-w-0">
-        <Outlet />
+        <InventoryProvider>
+          <Outlet />
+        </InventoryProvider>
       </main>
     </div>
-    </InventoryProvider>
   );
 }

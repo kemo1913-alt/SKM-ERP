@@ -47,10 +47,7 @@ export default function Reports() {
   const [to, setTo] = useState('');
   const [warehouse, setWarehouse] = useState(myWh && !admin && myWh !== 'ALL' ? myWh : 'all');
   const [subinv, setSubinv] = useState('all');
-<<<<<<< HEAD
   const [expiryDays, setExpiryDays] = useState('90');
-=======
->>>>>>> 9073798e6b4fbdaae11f27f57cdd46e6f60fb2d0
   const [code, setCode] = useState('');
   const [party, setParty] = useState('');
   const [includeCancelled, setIncludeCancelled] = useState(true);
@@ -189,11 +186,7 @@ export default function Reports() {
       };
     }
     return { headers: [], rows: [], count: 0, qty: 0 };
-<<<<<<< HEAD
   }, [active, issues, receipts, transfers, items, stocktakes, balanceMap, from, to, warehouse, subinv, expiryDays, code, party, includeCancelled]);
-=======
-  }, [active, issues, receipts, transfers, items, stocktakes, balanceMap, from, to, warehouse, subinv, code, party, includeCancelled]);
->>>>>>> 9073798e6b4fbdaae11f27f57cdd46e6f60fb2d0
 
   const exportXls = () => {
     const label = REPORTS.find((r) => r.id === active)?.label || 'Report';

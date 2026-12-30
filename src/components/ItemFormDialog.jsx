@@ -8,11 +8,7 @@ import { mongoEntities } from '@/lib/mongoEntities';
 import { WAREHOUSES, SUBINVS } from '@/lib/warehouses';
 import { useToast } from '@/components/ui/use-toast';
 
-<<<<<<< HEAD
 const empty = { code: '', description: '', locator: '', subinv: 'Zone 1', category: '', uom: '', warehouse: 'SK02', total: 0, min_qty: 0, expiry_date: '', lot_number: '' };
-=======
-const empty = { code: '', description: '', locator: '', subinv: 'Zone 1', category: '', uom: '', warehouse: 'SK02', total: 0, min_qty: 0 };
->>>>>>> 9073798e6b4fbdaae11f27f57cdd46e6f60fb2d0
 
 export default function ItemFormDialog({ open, onOpenChange, item, onSaved }) {
   const [form, setForm] = useState(empty);
@@ -74,11 +70,8 @@ export default function ItemFormDialog({ open, onOpenChange, item, onSaved }) {
           </Field>
           <Field label="الرصيد الافتتاحي"><Input type="number" value={form.total} onChange={(e) => set('total', e.target.value)} /></Field>
           <Field label="الحد الأدنى"><Input type="number" value={form.min_qty} onChange={(e) => set('min_qty', e.target.value)} /></Field>
-<<<<<<< HEAD
           <Field label="تاريخ الصلاحية"><Input type="date" value={form.expiry_date || ''} onChange={(e) => set('expiry_date', e.target.value)} /></Field>
           <Field label="(Lot)"><Input value={form.lot_number || ''} onChange={(e) => set('lot_number', e.target.value)} /></Field>
-=======
->>>>>>> 9073798e6b4fbdaae11f27f57cdd46e6f60fb2d0
         </div>
         <DialogFooter>
           <Button variant="outline" onClick={() => onOpenChange(false)}>إلغاء</Button>

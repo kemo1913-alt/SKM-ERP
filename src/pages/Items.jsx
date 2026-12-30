@@ -126,7 +126,6 @@ export default function Items() {
           <TableHeader className={TH}>
             <TableRow>
               {admin && <TableHead className="w-10"><Checkbox checked={allSelected} onCheckedChange={toggleAll} aria-label={t('تحديد الكل')} /></TableHead>}
-<<<<<<< HEAD
               <TableHead className="w-28 text-center">Code</TableHead>
               <TableHead className="text-center">Description</TableHead>
               <TableHead className="text-center">Locator</TableHead>
@@ -136,15 +135,6 @@ export default function Items() {
               <TableHead className="text-center">Warehouse</TableHead>
               <TableHead className="text-center">Expiry</TableHead>
               <TableHead className="text-center">Lot</TableHead>
-=======
-              <TableHead className="w-28">Code</TableHead>
-              <TableHead>Description</TableHead>
-              <TableHead>Locator</TableHead>
-              <TableHead>Subinv</TableHead>
-              <TableHead>Category</TableHead>
-              <TableHead className="w-20">UOM</TableHead>
-              <TableHead>Warehouse</TableHead>
->>>>>>> 9073798e6b4fbdaae11f27f57cdd46e6f60fb2d0
               <TableHead className="text-end">Balance</TableHead>
               <TableHead className="w-24 text-end">Actions</TableHead>
             </TableRow>
@@ -155,7 +145,6 @@ export default function Items() {
             ) : filtered.length === 0 ? (
               <TableRow><TableCell colSpan={admin ? 12 : 11} className="text-center text-muted-foreground py-10">{t('لا توجد أصناف')}</TableCell></TableRow>
             ) : filtered.slice(0, visible).map((it) => (
-<<<<<<< HEAD
               <TableRow key={it.id} className="even:bg-muted/60 text-center">
                 {admin && <TableCell className="w-10"><Checkbox checked={selected.has(it.id)} onCheckedChange={() => toggle(it.id)} aria-label={t('تحديد')} /></TableCell>}
                 <TableCell className="font-medium text-foreground">{it.code}</TableCell>
@@ -168,18 +157,6 @@ export default function Items() {
                 <ExpiryCell value={it.expiry_date}/>
                 <TableCell className="text-muted-foreground text-center">{it.lot_number}</TableCell>
                 <TableCell className="text-end font-semibold tabular-nums text-foreground ">{movementsLoading ? '—' : balanceOf(it, balanceMap)}</TableCell>
-=======
-              <TableRow key={it.id} className="even:bg-muted/60">
-                {admin && <TableCell className="w-10"><Checkbox checked={selected.has(it.id)} onCheckedChange={() => toggle(it.id)} aria-label={t('تحديد')} /></TableCell>}
-                <TableCell className="font-medium text-foreground">{it.code}</TableCell>
-                <TableCell className="max-w-xs truncate text-muted-foreground">{it.description}</TableCell>
-                <TableCell className="text-muted-foreground">{it.locator}</TableCell>
-                <TableCell className="text-muted-foreground">{it.subinv}</TableCell>
-                <TableCell className="text-muted-foreground">{it.category}</TableCell>
-                <TableCell className="text-muted-foreground">{it.uom}</TableCell>
-                <TableCell className="text-muted-foreground">{it.warehouse}</TableCell>
-                <TableCell className="text-end font-semibold tabular-nums text-foreground">{movementsLoading ? '—' : balanceOf(it, balanceMap)}</TableCell>
->>>>>>> 9073798e6b4fbdaae11f27f57cdd46e6f60fb2d0
                 <TableCell className="text-end">
                   <div className="flex justify-end gap-1">
                     {admin && <Button variant="ghost" size="icon" onClick={() => edit(it)}><Pencil className="w-4 h-4" /></Button>}
