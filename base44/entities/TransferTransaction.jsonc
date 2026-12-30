@@ -1,0 +1,125 @@
+{
+  "name": "TransferTransaction",
+  "type": "object",
+  "properties": {
+    "item_id": {
+      "type": "string",
+      "title": "Source Item"
+    },
+    "dest_item_id": {
+      "type": "string",
+      "title": "Destination Item"
+    },
+    "code": {
+      "type": "string",
+      "title": "Code"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "from_locator": {
+      "type": "string",
+      "title": "From Locator"
+    },
+    "to_locator": {
+      "type": "string",
+      "title": "To Locator"
+    },
+    "from_warehouse": {
+      "type": "string",
+      "title": "From Warehouse"
+    },
+    "to_warehouse": {
+      "type": "string",
+      "title": "To Warehouse"
+    },
+    "from_subinv": {
+      "type": "string",
+      "title": "From Subinv"
+    },
+    "to_subinv": {
+      "type": "string",
+      "title": "To Subinv"
+    },
+    "transfer_type": {
+      "type": "string",
+      "enum": [
+        "internal",
+        "external"
+      ],
+      "default": "internal",
+      "title": "Transfer Type"
+    },
+    "quantity": {
+      "type": "number",
+      "title": "Quantity"
+    },
+    "date": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Date"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    },
+    "cancelled": {
+      "type": "boolean",
+      "default": false,
+      "title": "Cancelled"
+    },
+    "cancelled_date": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Cancelled Date"
+    },
+    "created_by_name": {
+      "type": "string",
+      "title": "Created By"
+    }
+  },
+  "required": [
+    "code",
+    "quantity"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.from_warehouse": "{{user.data.warehouse}}"
+        },
+        {
+          "data.to_warehouse": "{{user.data.warehouse}}"
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.from_warehouse": "{{user.data.warehouse}}"
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

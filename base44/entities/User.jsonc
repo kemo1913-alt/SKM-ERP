@@ -1,0 +1,45 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "role": {
+      "type": "string",
+      "default": "user",
+      "title": "Role"
+    },
+    "warehouse": {
+      "type": "string",
+      "title": "Assigned Warehouse"
+    },
+    "perm_issue": {
+      "type": "boolean",
+      "default": false,
+      "title": "Can Issue"
+    },
+    "perm_receipt": {
+      "type": "boolean",
+      "default": false,
+      "title": "Can Receipt"
+    },
+    "perm_transfer_internal": {
+      "type": "boolean",
+      "default": false,
+      "title": "Can Transfer Internal"
+    },
+    "perm_transfer_external": {
+      "type": "boolean",
+      "default": false,
+      "title": "Can Transfer External"
+    },
+    "perm_export": {
+      "type": "boolean",
+      "default": false,
+      "title": "Can Export Excel"
+    },
+    "perm_import": {
+  "type": "boolean",
+  "default": false,
+  "title": "Can Import Excel / CSV"
+}
+  }
+}

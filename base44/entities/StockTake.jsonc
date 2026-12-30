@@ -1,0 +1,125 @@
+{
+  "name": "StockTake",
+  "type": "object",
+  "properties": {
+    "item_id": {
+      "type": "string",
+      "title": "Item"
+    },
+    "code": {
+      "type": "string",
+      "title": "Code"
+    },
+    "description": {
+      "type": "string",
+      "title": "Description"
+    },
+    "locator": {
+      "type": "string",
+      "title": "Locator"
+    },
+    "warehouse": {
+      "type": "string",
+      "title": "Warehouse"
+    },
+    "subinv": {
+      "type": "string",
+      "title": "Subinv"
+    },
+    "system_balance": {
+      "type": "number",
+      "title": "System Balance",
+      "default": 0
+    },
+    "counted_quantity": {
+      "type": "number",
+      "title": "Counted Quantity"
+    },
+    "difference": {
+      "type": "number",
+      "title": "Difference",
+      "default": 0
+    },
+    "reason": {
+      "type": "string",
+      "title": "Reason"
+    },
+    "notes": {
+      "type": "string",
+      "title": "Notes"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending",
+      "title": "Status"
+    },
+    "adjustment_done": {
+      "type": "boolean",
+      "default": false,
+      "title": "Adjustment Done"
+    },
+    "counted_by_name": {
+      "type": "string",
+      "title": "Counted By"
+    },
+    "counted_date": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Counted Date"
+    },
+    "approved_by_name": {
+      "type": "string",
+      "title": "Approved By"
+    },
+    "approved_date": {
+      "type": "string",
+      "format": "date-time",
+      "title": "Approved Date"
+    }
+  },
+  "required": [
+    "code",
+    "counted_quantity"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.warehouse": "{{user.data.warehouse}}"
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.warehouse": "{{user.data.warehouse}}"
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
